@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">طقس الجزائر</string>
+    <string name="share_story_chooser">مشاركة بطاقة الطقس</string>
+    <string name="copied_toast">تم النسخ</string>
+</resources>

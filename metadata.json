@@ -1,0 +1,8 @@
+{
+  "name": "طقس الجزائر",
+  "description": "DzWeather 3.0 (Liquid Glass v16) — Algerian weather app with 69 wilayas, local dialects, rain and snow glass physics, sea conditions, road radar, and home screen widget.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
