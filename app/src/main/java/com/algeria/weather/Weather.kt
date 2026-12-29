@@ -32,9 +32,9 @@ fun saveCity(c: Context, city: City) =
     c.getSharedPreferences("dz", 0).edit().putString("city", city.name).apply()
 
 fun describe(code: Int): Pair<String, String> = when (code) {
-    0 -> "☀️" to "صحو"
-    1, 2 -> "⛅" to "غائم جزئياً"
-    3 -> "☁️" to "غائم"
+    0 -> "☀️" to "صاحية"
+    1, 2 -> "⛅" to "مسحّب شوية"
+    3 -> "☁️" to "مغيّم"
     45, 48 -> "🌫️" to "ضباب"
     in 51..57 -> "🌦️" to "رذاذ"
     in 61..67, in 80..82 -> "🌧️" to "أمطار"

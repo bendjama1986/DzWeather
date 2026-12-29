@@ -9,6 +9,15 @@ import android.content.Intent
 import android.widget.RemoteViews
 import kotlin.concurrent.thread
 
+private fun shortMessage(r: Report): String = when {
+    r.code in 71..77 || r.code == 85 || r.code == 86 -> "رد بالك تزلق ❄️"
+    r.code >= 51 -> "ادّي " + listOf("السيوانة", "المّارية").random() + " ☂️"
+    r.temp >= 35 -> "اشرب الما 💧"
+    r.temp <= 10 -> "لبّس مليح 🧣"
+    r.code >= 2 -> "الجو مسحّب ☁️"
+    else -> "جو شباب 🌿"
+}
+
 class WeatherWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val pending = goAsync()
@@ -26,11 +35,11 @@ class WeatherWidgetProvider : AppWidgetProvider() {
 
         private fun draw(context: Context, manager: AppWidgetManager, ids: IntArray) {
             val city = savedCity(context)
-            val temp = runCatching { fetch(city).let { "${describe(it.code).first} ${it.temp}°C" } }
-                .getOrDefault("--°C")
+            val report = runCatching { fetch(city) }.getOrNull()
             val views = RemoteViews(context.packageName, R.layout.widget_weather)
-            views.setTextViewText(R.id.widget_wilaya, city.name)
-            views.setTextViewText(R.id.widget_temp, temp)
+            views.setTextViewText(R.id.widget_wilaya, city.name + (report?.let { " · " + describe(it.code).second } ?: ""))
+            views.setTextViewText(R.id.widget_temp, report?.let { "${describe(it.code).first} ${it.temp}°" } ?: "--°")
+            views.setTextViewText(R.id.widget_msg, report?.let { shortMessage(it) } ?: "ما كاش أنترنت")
             val open = PendingIntent.getActivity(
                 context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
             )
